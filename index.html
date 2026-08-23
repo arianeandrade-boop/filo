@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Avaliação de Desempenho — Maria Filomena</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#f4efe8;font-family:Arial,sans-serif;color:#3c342e;display:flex;align-items:center;justify-content:center;padding:18px}
+.card{width:min(94vw,650px);background:#fff;border-radius:24px;padding:34px;box-shadow:0 20px 60px #4c40331f}
+header{text-align:center;border-bottom:2px solid #eee4da;padding-bottom:20px}.bunny{font-size:65px}h1{margin:5px 0;font-size:30px}.tag{font-size:12px;letter-spacing:1.5px;color:#8a7768}
+.row{display:flex;justify-content:space-between;gap:15px;padding:14px 0;border-bottom:1px solid #eee}.score{font-weight:bold;white-space:nowrap}.bad{color:#a34b4b}.ok{color:#7a6b3f}.good{color:#477650}
+button{display:block;margin:25px auto 0;border:0;border-radius:99px;padding:14px 24px;background:#4c4038;color:#fff;font-weight:bold;font-size:16px;cursor:pointer}
+#report,#final{display:none}.question{text-align:center;font-size:22px;margin:25px 0}.opts{display:grid;gap:10px}.opts button{margin:0;background:#faf7f3;color:#403831;border:1px solid #e8ddd2;border-radius:12px}
+.stamp{border:4px double #8b3e3e;color:#8b3e3e;display:inline-block;padding:12px 18px;transform:rotate(-4deg);font-weight:bold;margin:20px 0}.center{text-align:center}.small{font-size:13px;color:#84766d}
+</style></head>
+<body><main class="card">
+<section id="intro"><header><div class="bunny">🐰</div><div class="tag">DEPARTAMENTO DE RECURSOS HUMANOS</div><h1>Maria Filomena & Associados</h1><p>Avaliação anual da funcionária humana</p></header>
+<p>Maria Filomena solicitou uma revisão formal do seu desempenho. Responda algumas perguntas para dar continuidade ao processo.</p><button id="begin">iniciar avaliação</button></section>
+<section id="quiz"><div class="tag center">DOCUMENTO CONFIDENCIAL 🐾</div><div class="question" id="q"></div><div class="opts" id="opts"></div></section>
+<section id="report"><header><div class="bunny">🐰📋</div><h1>Relatório de desempenho</h1><p>Emitido pessoalmente por Maria Filomena, CEO</p></header>
+<div class="row"><span>Qualidade dos alimentos</span><span class="score ok">7/10</span></div>
+<div class="row"><span>Velocidade na entrega de petiscos</span><span class="score bad">4/10</span></div>
+<div class="row"><span>Carinho e serviços gerais</span><span class="score good">ACEITÁVEL</span></div>
+<div class="row"><span>Respeito à autoridade da coelha</span><span class="score bad">PRECISA MELHORAR</span></div>
+<div class="row"><span>Capacidade de dizer “não” à Maria Filomena</span><span class="score good">0%</span></div>
+<div class="row"><span>Contribuição financeira para a residência</span><span class="score ok">ÚTIL</span></div>
+<button id="verdict">ver decisão da diretoria</button></section>
+<section id="final" class="center"><div class="bunny">🐰👑</div><h1>DECISÃO FINAL</h1><div class="stamp">CONTRATO RENOVADO</div><p>Você continuará empregada por mais 12 meses.</p><p><b>Salário: R$ 0,00</b><br>Benefícios: permissão para morar com Maria Filomena e servi-la.</p><p>Motivo da renovação: <b>falta de candidatos melhores.</b></p><p class="small">Atenciosamente,<br><b>Maria Filomena — CEO, proprietária do imóvel e autoridade máxima.</b></p></section>
+</main>
+<script>
+const questions=[
+["Maria Filomena derrubou alguma coisa. Quem é culpada?",["Maria Filomena","Eu","A gravidade","Claramente outra pessoa"]],
+["Maria Filomena exige um petisco imediatamente. Você:",["Entrego","Entrego mais rápido","Peço por favor para ela esperar","Já estava indo buscar"]],
+["Quem manda na casa?",["Eu","Maria Filomena","Depende","Essa pergunta é uma armadilha"]],
+["Se Maria Filomena cometer um crime, você:",["Denuncio","Escondo as provas","Arrumo um álibi","Ela é inocente e ponto final"]]
+];let i=0;
+const intro=document.getElementById("intro"),quiz=document.getElementById("quiz"),q=document.getElementById("q"),opts=document.getElementById("opts");
+document.getElementById("begin").onclick=()=>{intro.style.display="none";quiz.style.display="block";show()};
+function show(){q.textContent=questions[i][0];opts.innerHTML="";questions[i][1].forEach(x=>{let b=document.createElement("button");b.textContent=x;b.onclick=()=>{i++;if(i<questions.length)show();else{quiz.style.display="none";document.getElementById("report").style.display="block"}};opts.appendChild(b)})}
+document.getElementById("verdict").onclick=()=>{document.getElementById("report").style.display="none";document.getElementById("final").style.display="block"};
+</script></body></html>
